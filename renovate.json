@@ -1,47 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "baseBranches": ["develop"],
-  "timezone": "America/Chicago",
-  "schedule": ["on monday"],
-  "ignoreUnstable": true,
-  "labels": ["dependencies"],
-  "rangeStrategy": "bump",
-  "prConcurrentLimit": 5,
-  "prHourlyLimit": 2,
-  "major": {
-    "dependencyDashboardApproval": true
-  },
-  "packageRules": [
-    {
-      "description": "npm minor and patch updates land in one pull request.",
-      "matchManagers": ["npm"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "npm non-major",
-      "groupSlug": "npm-non-major"
-    },
-    {
-      "description": "GitHub Actions minor and patch updates land in one pull request.",
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "github-actions non-major",
-      "groupSlug": "github-actions-non-major"
-    },
-    {
-      "description": "Node updates stay on even LTS majors. The next LTS is a major, so it waits on the Dependency Dashboard. Odd majors are Current releases and are left out.",
-      "matchDatasources": ["node-version", "docker"],
-      "matchPackageNames": ["node"],
-      "allowedVersions": "/^[0-9]*[02468](\\.[0-9]+){0,2}(-[A-Za-z0-9.]+)?$/"
-    },
-    {
-      "description": "@types/node follows the same even LTS majors as Node.",
-      "matchPackageNames": ["@types/node"],
-      "allowedVersions": "/^[0-9]*[02468](\\.[0-9]+){0,2}$/"
-    },
-    {
-      "description": "The flake follows nixos-unstable, so a lock update is a moving channel rather than a stable release.",
-      "matchManagers": ["nix"],
-      "enabled": false
-    }
-  ]
+  "extends": ["github>podverse/renovate-config"]
 }
