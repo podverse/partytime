@@ -1,6 +1,53 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
+  "extends": ["config:recommended"],
+  "baseBranches": ["develop"],
+  "timezone": "America/Chicago",
+  "schedule": ["on monday"],
+  "ignoreUnstable": true,
+  "labels": ["dependencies"],
+  "rangeStrategy": "bump",
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "major": {
+    "dependencyDashboardApproval": true
+  },
+  "packageRules": [
+    {
+      "description": "npm minor and patch updates land in one pull request.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "npm non-major",
+      "groupSlug": "npm-non-major"
+    },
+    {
+      "description": "GitHub Actions minor and patch updates land in one pull request.",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "github-actions non-major",
+      "groupSlug": "github-actions-non-major"
+    },
+    {
+      "description": "Node stays on the adopted LTS major. The next LTS is a deliberate move of .nvmrc, CI, and Dockerfiles together.",
+      "matchDatasources": ["node-version"],
+      "matchPackageNames": ["node"],
+      "allowedVersions": "<25.0.0"
+    },
+    {
+      "description": "The official node image stays on the adopted LTS major.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["node"],
+      "allowedVersions": "<25.0.0"
+    },
+    {
+      "description": "@types/node stays on the adopted Node LTS major.",
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "<25.0.0"
+    },
+    {
+      "description": "The flake follows nixos-unstable, so a lock update is a moving channel rather than a stable release.",
+      "matchManagers": ["nix"],
+      "enabled": false
+    }
   ]
 }
