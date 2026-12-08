@@ -1,3 +1,4 @@
+import { logger } from "../../logger";
 import {
   ensureArray,
   extractOptionalFloatAttribute,
@@ -11,8 +12,6 @@ import {
 } from "../shared";
 import type { XmlNode } from "../types";
 import type { ParserOptions } from "../unified";
-import { logger } from "../../logger";
-
 import { addSubTag } from "./helpers";
 import { XmlNodeSource } from "./types";
 
@@ -75,7 +74,6 @@ export const social = {
       podcastSocial: node.reduce<PhasePendingSocial[]>((acc, n) => {
         const url = getAttribute(n, "url") || getAttribute(n, "podcastAccountUrl");
         if (isValidFeedNode(n) && url) {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
           const signUps = ensureArray(n["podcast:socialSignUp"]);
           const name = getText(n);
 
@@ -175,7 +173,6 @@ export const podcastRecommendations = {
   name: "recommendations",
   tag: "podcast:recommendations",
   nodeTransform: (node: XmlNode | XmlNode[]): XmlNode =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray(node).filter((n) => getAttribute(n, "url") && getAttribute(n, "type")),
   supportCheck: (node: XmlNode[]): boolean => node.length > 0,
   fn(node: XmlNode[]): { podcastRecommendations: PhasePendingPodcastRecommendation[] } {
@@ -198,9 +195,7 @@ export const podcastGateway = {
   phase: Infinity,
   name: "gateway",
   tag: "podcast:gateway",
-  nodeTransform: (node: XmlNode | XmlNode[]): XmlNode =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-    ensureArray(node).find((n) => getText(n)),
+  nodeTransform: (node: XmlNode | XmlNode[]): XmlNode => ensureArray(node).find((n) => getText(n)),
   supportCheck: (node: XmlNode): boolean => Boolean(getText(node)),
   fn(node: XmlNode): { podcastGateway: PhasePendingGateway } {
     return {
@@ -234,7 +229,6 @@ export const podcastLiveUpdates = {
   name: "liveValue",
   tag: "podcast:liveValue",
   nodeTransform: (node: XmlNode | XmlNode[]): XmlNode =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray(node).find((n) => getAttribute(n, "protocol") && getAttribute(n, "uri")),
   supportCheck: (node: XmlNode): boolean =>
     Boolean(getAttribute(node, "protocol")) && Boolean(getAttribute(node, "uri")),

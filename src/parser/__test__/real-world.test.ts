@@ -1,7 +1,6 @@
 import { parseFeed } from "..";
-
-import * as helpers from "./helpers";
 import list from "./fixtures/real-world/list.json";
+import * as helpers from "./helpers";
 
 describe("real-world feeds", () => {
   (list as Array<{ uri: string; file: string; title: string }>).forEach((item) => {

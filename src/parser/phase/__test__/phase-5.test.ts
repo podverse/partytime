@@ -1,6 +1,5 @@
-/* eslint-disable sonarjs/no-duplicate-string */
 import * as helpers from "../../__test__/helpers";
-import { Phase5Blocked, isSafeToIngest, isServiceBlocked } from "../phase-5";
+import { isSafeToIngest, isServiceBlocked, Phase5Blocked } from "../phase-5";
 
 const phase = 5;
 

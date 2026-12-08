@@ -8,7 +8,6 @@ import {
   getKnownAttribute,
 } from "../shared";
 import { XmlNode } from "../types";
-
 import { addSubTag } from "./helpers";
 import { Phase4PodcastLiveItem } from "./phase-4";
 
@@ -54,7 +53,6 @@ export const podcastChat = {
   name: "chat",
   tag: "podcast:chat",
   nodeTransform: (node: XmlNode | XmlNode[]): XmlNode =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray(node).find((n) => getAttribute(n, "protocol") && getAttribute(n, "server")),
   supportCheck: (node: XmlNode): boolean =>
     Boolean(getAttribute(node, "protocol") && getAttribute(node, "server")),
@@ -76,7 +74,6 @@ export const podcastChat = {
 addSubTag<Phase4PodcastLiveItem>("liveItem", podcastChat);
 
 function getPublisherRemoteItem(node: XmlNode): XmlNode | undefined {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
   const remoteItem = node["podcast:remoteItem"];
   return ensureArray(remoteItem).find(
     (n) => getAttribute(n, "medium") === "publisher" && getAttribute(n, "feedGuid")
@@ -98,7 +95,6 @@ export const podcastPublisher = {
     return Boolean(getPublisherRemoteItem(node));
   },
   fn(node: XmlNode): { podcastPublisher: Phase7Publisher } {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const publisherItem = getPublisherRemoteItem(node);
     invariant(publisherItem);
     return {

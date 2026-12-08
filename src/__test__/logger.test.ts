@@ -1,25 +1,25 @@
-import { parseFeed, setPartytimeLogger, setPartytimeLogLevel, type PartytimeLogger } from "../core";
+import { type Mock, type MockInstance, vi } from "vitest";
+
+import { parseFeed, type PartytimeLogger, setPartytimeLogger, setPartytimeLogLevel } from "../core";
 
 function createLoggerSpySink(): PartytimeLogger & {
-  trace: jest.Mock;
-  debug: jest.Mock;
-  info: jest.Mock;
-  warn: jest.Mock;
-  error: jest.Mock;
+  trace: Mock;
+  debug: Mock;
+  info: Mock;
+  warn: Mock;
+  error: Mock;
 } {
   return {
-    trace: jest.fn(),
-    debug: jest.fn(),
-    info: jest.fn(),
-    warn: jest.fn(),
-    error: jest.fn(),
+    trace: vi.fn(),
+    debug: vi.fn(),
+    info: vi.fn(),
+    warn: vi.fn(),
+    error: vi.fn(),
   };
 }
 
 describe("portable logger controls", () => {
-  let warnSpy:
-    | jest.SpyInstance<void, [message?: unknown, ...optionalParams: unknown[]]>
-    | undefined;
+  let warnSpy: MockInstance<typeof console.warn> | undefined;
 
   afterEach(() => {
     setPartytimeLogger(null);
@@ -42,7 +42,7 @@ describe("portable logger controls", () => {
   it("silences console warns at silent level and restores warn level output", () => {
     setPartytimeLogger(null);
     setPartytimeLogLevel("silent");
-    warnSpy = jest.spyOn(console, "warn").mockImplementation(() => undefined);
+    warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);
 
     parseFeed("<rss");
     expect(warnSpy).not.toHaveBeenCalled();

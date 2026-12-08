@@ -1,16 +1,10 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/restrict-plus-operands */
-/* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
 import { logger } from "../logger";
 import { DEFAULT_MAX_FEED_BODY_BYTES, getConfiguredMaxFeedBodyBytes } from "../settings";
-
+import { FeedObject, FeedType } from "./types";
 import { ParserOptions, unifiedParser } from "./unified";
 import { exceedsUtf8ByteLimit, utf8ByteLength } from "./utf8";
 import { parse, validate } from "./xml-parser";
-import { FeedObject, FeedType } from "./types";
 
 const OPTIONS_MAX_FEED_BODY_BYTES_MIN = 1000;
 const OPTIONS_MAX_FEED_BODY_BYTES_MAX = 50_000_000;

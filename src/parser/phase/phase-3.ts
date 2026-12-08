@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import { logger } from "../../logger";
 import {
   ensureArray,
   extractOptionalFloatAttribute,
@@ -10,13 +9,10 @@ import {
   getKnownAttribute,
   getText,
 } from "../shared";
-import { logger } from "../../logger";
 import type { EmptyObj, XmlNode } from "../types";
-
-import { json as licenseDefinitions } from "./licenses";
 import { addSubTag } from "./helpers";
-
 import type { FeedUpdate, ItemUpdate } from "./index";
+import { json as licenseDefinitions } from "./licenses";
 
 // <podcast:guid>
 

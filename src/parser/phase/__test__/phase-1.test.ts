@@ -1,4 +1,3 @@
-/* eslint-disable sonarjs/no-duplicate-string */
 import invariant from "tiny-invariant";
 
 import * as helpers from "../../__test__/helpers";
