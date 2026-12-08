@@ -1,7 +1,5 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { logger } from "../logger";
-
+import { categoryLookup } from "./itunes-categories";
 import {
   ensureArray,
   firstWithAttributes,
@@ -15,9 +13,8 @@ import {
   sanitizeMultipleSpaces,
   sanitizeNewLines,
 } from "./shared";
-import { BasicFeed, ItunesFeedType } from "./types";
 import type { FeedType, XmlNode } from "./types";
-import { categoryLookup } from "./itunes-categories";
+import { BasicFeed, ItunesFeedType } from "./types";
 
 function getTitle(feed: XmlNode): string {
   const node = firstWithValue(feed.title);
@@ -224,7 +221,6 @@ function getItunesImage(feed: XmlNode): undefined | { itunesImage: string } {
 
 function getItunesCategory(feed: XmlNode): undefined | { itunesCategory: string[] } {
   const getCategoriesNode = (node: XmlNode): XmlNode[] =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray<XmlNode>(node["itunes:category"]);
 
   const normalize = (str: string): string => str.toLowerCase().replace("&amp;", "&");
@@ -484,7 +480,6 @@ function getCategories(feed: XmlNode): undefined | { categories: string[] } {
       .map((s) => s.trim())
       .filter(Boolean);
   const getCategoriesNode = (node: XmlNode): XmlNode[] =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray<XmlNode>(node["itunes:category"]);
 
   const normalize = (str: string): string => str.toLowerCase();
@@ -524,7 +519,6 @@ function getPubSub(
   feed: XmlNode
 ): undefined | { pubsub: { hub?: string; self?: string; next?: string } } {
   const getNode = (key: string, type: string): XmlNode | null =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray(feed[key]).find((n) => getAttribute(n, "href") && getAttribute(n, "rel") === type);
 
   const selfNode = getNode("atom:link", "self") ?? getNode("link", "self");

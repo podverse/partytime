@@ -1,9 +1,7 @@
-import { ensureArray, firstIfArray, getAttribute, getNumber, getText } from "../shared";
 import { PersonGroup, PersonRole } from "../person-enum";
+import { ensureArray, firstIfArray, getAttribute, getNumber, getText } from "../shared";
 import type { XmlNode } from "../types";
-
 import { addSubTag } from "./helpers";
-
 import type { ItemUpdate } from "./index";
 
 /**
@@ -132,7 +130,6 @@ export const season: ItemUpdate = {
   fn(node) {
     const itemUpdate = {
       podcastSeason: {
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         number: Math.floor(getNumber(node)!),
       } as Phase2SeasonNumber,
     };

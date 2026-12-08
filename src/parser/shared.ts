@@ -1,10 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable sonarjs/no-identical-functions */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable sonarjs/cognitive-complexity */
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
-/* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 
 import type { EmptyObj } from "./types";
 
@@ -12,9 +6,9 @@ import type { EmptyObj } from "./types";
 
 // Make the url safe for storing
 export function sanitizeUrl(url?: string) {
-  let newUrl = "";
-
   if (typeof url !== "string") return "";
+
+  let newUrl: string;
 
   if (containsNonLatinCodepoints(url)) {
     newUrl = encodeURI(url).substring(0, 768);
@@ -318,7 +312,6 @@ export function extractOptionalIntegerAttribute(
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type StringEnum = { [key: string]: any };
-// eslint-disable-next-line @typescript-eslint/ban-types
 function keysOf<K extends {}>(o: K): (keyof K)[];
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function keysOf(o: any) {
@@ -326,11 +319,10 @@ function keysOf(o: any) {
 }
 
 export function lookup<E extends StringEnum>(stringEnum: E, s: string): E[keyof E] | undefined {
-  // eslint-disable-next-line no-restricted-syntax
   for (const enumKey of keysOf(stringEnum)) {
     if (stringEnum[enumKey] === s) {
       // here we have to help the compiler
-      // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion, @typescript-eslint/no-unsafe-return
+
       return stringEnum[enumKey] as E[keyof E];
     }
   }
@@ -340,7 +332,6 @@ export function lookup<E extends StringEnum>(stringEnum: E, s: string): E[keyof 
 export function knownLookup<E extends StringEnum>(stringEnum: E, s: string): E[keyof E] {
   const lookupValue = lookup(stringEnum, s);
   if (lookupValue) {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return lookupValue;
   }
   throw new Error("Known value didn't exist, ");

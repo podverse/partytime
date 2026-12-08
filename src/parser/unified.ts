@@ -1,26 +1,16 @@
-/* eslint-disable @typescript-eslint/no-unsafe-return */
-/* eslint-disable @typescript-eslint/restrict-plus-operands */
-/* eslint-disable sonarjs/no-duplicate-string */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable sonarjs/no-identical-functions */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable sonarjs/cognitive-complexity */
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
-/* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 
-import mergeWith from "ramda/src/mergeWith";
 import concat from "ramda/src/concat";
 import mergeDeepRight from "ramda/src/mergeDeepRight";
+import mergeWith from "ramda/src/mergeWith";
 
 import { logger } from "../logger";
-
+import { handleFeed } from "./feed";
+import { handleItem, isValidItem } from "./item";
+import { updateFeed, updateItem } from "./phase";
+import { Phase2SeasonNumber } from "./phase/phase-2";
 import { ensureArray } from "./shared";
 import type { BasicFeed, Episode, FeedObject, FeedType, PhaseUpdate, XmlNode } from "./types";
-import { updateFeed, updateItem } from "./phase";
-import { handleItem, isValidItem } from "./item";
-import { handleFeed } from "./feed";
-import { Phase2SeasonNumber } from "./phase/phase-2";
 
 function asFeedObject(f: BasicFeed): FeedObject {
   return f as FeedObject;
@@ -35,7 +25,7 @@ export type ParserOptions = {
 
 function handlePodcastSeasons(feedObj: BasicFeed) {
   const tempSeasons = [] as Array<Phase2SeasonNumber>;
-  // eslint-disable-next-line no-restricted-syntax
+
   for (const { podcastSeason } of feedObj.items) {
     if (podcastSeason) {
       const existingValue = tempSeasons.find((x) => x.number === podcastSeason.number);

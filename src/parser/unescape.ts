@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-return */
 // taken from https://github.com/jonschlinkert/unescape
 const regexCache: Record<keyof typeof charSets, RegExp | undefined> = {
   default: undefined,

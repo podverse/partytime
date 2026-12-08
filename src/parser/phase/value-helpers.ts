@@ -5,7 +5,6 @@ import {
   getKnownAttribute,
 } from "../shared";
 import type { XmlNode } from "../types";
-
 import type { Phase4ValueRecipient } from "./phase-4";
 
 export const validRecipient = (n: XmlNode): boolean =>

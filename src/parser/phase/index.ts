@@ -1,14 +1,10 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-
 import concat from "ramda/src/concat";
 import mergeDeepRight from "ramda/src/mergeDeepRight";
 import mergeWith from "ramda/src/mergeWith";
 
 import { logger } from "../../logger";
-import type { Episode, FeedObject, RSSFeed, XmlNode, PhaseUpdate, TODO } from "../types";
+import type { Episode, FeedObject, PhaseUpdate, RSSFeed, TODO, XmlNode } from "../types";
 import type { ParserOptions } from "../unified";
-
 import * as phase1 from "./phase-1";
 import * as phase2 from "./phase-2";
 import * as phase3 from "./phase-3";
@@ -70,7 +66,6 @@ export type ItemUpdate<T = Episode> = {
   supportCheck?: SupportCheck;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-return
 export const defaultNodeTransform: NodeTransform = (x) => x;
 export const defaultSupportCheck: SupportCheck = (x) => typeof x === "object";
 
@@ -146,7 +141,7 @@ export function updateFeed(
   return feedUpdates.reduce(
     ({ feedUpdate, phaseUpdate }, { phase, tag, fn, nodeTransform, supportCheck, name }) => {
       const tagName = tag;
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+
       const node = (nodeTransform ?? defaultNodeTransform)(theFeed.rss.channel[tagName]);
       logger.trace(`Checking feed ${tagName} support`);
       const tagSupported =

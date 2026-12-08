@@ -46,7 +46,7 @@ const parserOptions = {
 
 export function validate(xml: string): true | unknown {
   const validator = XMLValidator as unknown as { validate: (s: string) => true | unknown };
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+
   return validator.validate(xml.trim());
 }
 
@@ -56,6 +56,6 @@ export function parse(xml: string): XmlNode {
   };
 
   const xmlParser = new ParserCtor(parserOptions as Record<string, unknown>);
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+
   return xmlParser.parse(xml.trim());
 }

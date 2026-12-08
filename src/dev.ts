@@ -1,13 +1,10 @@
-/* eslint-disable no-console */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable import/no-extraneous-dependencies */
-import * as fs from "fs";
-import * as path from "path";
 import crypto from "crypto";
-
-import fetch from "node-fetch";
-import invariant from "tiny-invariant";
 import stringify from "fast-json-stable-stringify";
+import * as fs from "fs";
+import fetch from "node-fetch";
+import * as path from "path";
+import invariant from "tiny-invariant";
 
 import { logger } from "./logger";
 import { parseFeed } from "./parser";
@@ -91,13 +88,13 @@ export async function checkAll(): Promise<void> {
   for (let i = 0; i < feeds.length; i += 1) {
     const { name, url } = feeds[i];
     logger.info(`Parsing ${name}: ${url}`);
-    // eslint-disable-next-line no-await-in-loop
+
     await getFeed(url);
   }
 }
 
 // Uncomment to run all feed checks
-// eslint-disable-next-line @typescript-eslint/no-floating-promises
+
 // (async () => {
 //   await checkAll();
 // })();
@@ -168,7 +165,6 @@ async function getFeed(uri: string): Promise<void> {
   // const corsSupport = await checkFeedByUri(uri);
   // logger.info(corsSupport);
 
-  // eslint-disable-next-line no-underscore-dangle,  @typescript-eslint/no-unsafe-member-access
   logger.info(feedObject.pc20support);
 }
 
@@ -178,7 +174,7 @@ if (process.argv[2] === "--latest") {
       headers: getHeaders(),
     })
       .then((resp) => resp.json())
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+
       .then((json) => json.feeds.map((x: { url: string }) => x.url))
       .then((feedUrls: Array<string>) => Promise.all(feedUrls.map((x) => getFeed(x))))
   );

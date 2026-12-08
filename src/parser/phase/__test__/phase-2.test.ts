@@ -1,4 +1,3 @@
-/* eslint-disable sonarjs/no-duplicate-string */
 import * as helpers from "../../__test__/helpers";
 
 describe("phase 2", () => {

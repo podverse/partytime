@@ -13,11 +13,11 @@
     "noImplicitReturns": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "sourceMap": true,
+    "rootDir": "src",
     "outDir": "dist",
     "declaration": true,
-    "baseUrl": ".",
     "skipLibCheck": true
   },
   "exclude": [

@@ -1,9 +1,9 @@
 const path = require("path");
 const { buildSync } = require("esbuild");
 
-// he ships only as an ES module, and Jest's CommonJS runtime cannot require() one. Tests load
-// this CommonJS bundle in its place (see moduleNameMapper); Node loads the real package.
-module.exports = function bundleHe() {
+// he ships only as an ES module. Tests load this CommonJS bundle in its place; Node loads
+// the real package.
+function bundleHe() {
   buildSync({
     entryPoints: [require.resolve("he")],
     bundle: true,
@@ -12,4 +12,8 @@ module.exports = function bundleHe() {
     outfile: path.join(__dirname, "../../.jest/he.js"),
     logLevel: "error",
   });
+}
+
+module.exports = async function setup() {
+  bundleHe();
 };

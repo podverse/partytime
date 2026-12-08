@@ -1,5 +1,4 @@
 import { parseFeed } from "..";
-
 import * as helpers from "./helpers";
 
 describe("seasons handling", () => {

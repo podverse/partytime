@@ -1,15 +1,13 @@
 import {
+  ensureArray,
+  extractOptionalFloatAttribute,
   getAttribute,
   getText,
-  ensureArray,
   pubDateToDate,
-  extractOptionalFloatAttribute,
 } from "../shared";
 import type { FeedObject, XmlNode } from "../types";
-
-import { XmlNodeSource } from "./types";
-
 import type { FeedUpdate, ItemUpdate } from "./index";
+import { XmlNodeSource } from "./types";
 
 function getSocialPlatform(n: XmlNode): string | null {
   return (getAttribute(n, "platform") || getAttribute(n, "protocol")) ?? null;
@@ -108,7 +106,6 @@ export const block: FeedUpdate = {
   name: "block",
   phase: 5,
   nodeTransform: (nodes: XmlNode | XmlNode[]) =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray(nodes).filter((x) => /(yes|no)/i.test(getText(x))),
   supportCheck: (node: XmlNode[]) => node.length > 0,
   fn(nodes: XmlNode[]): BlockedReturnType {
@@ -117,14 +114,12 @@ export const block: FeedUpdate = {
       podcastBlockedPlatforms: {},
     } as BlockedReturnType;
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-return
     return nodes.reduce((agg: BlockedReturnType, node) => {
       const specifiedId = getAttribute(node, "id");
       if (specifiedId) {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-return
         return {
           ...agg,
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
           podcastBlockedPlatforms: {
             ...agg.podcastBlockedPlatforms,
             [specifiedId]: /yes/i.test(getText(node)),
@@ -133,13 +128,12 @@ export const block: FeedUpdate = {
       }
 
       if (specifiedId === null) {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-return
         return {
           ...agg,
           podcastBlocked: /yes/i.test(getText(node)) ? Phase5Blocked.Yes : Phase5Blocked.No,
         };
       }
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+
       return agg;
     }, initialValue);
   },
