@@ -24,7 +24,8 @@
   },
   "license": "MIT",
   "repository": {
-    "url": "https://github.com/podverse/podverse-partytime"
+    "type": "git",
+    "url": "git+https://github.com/podverse/partytime.git"
   },
   "engines": {
     "node": ">=24"
@@ -42,7 +43,7 @@
     "clean": "rimraf dist",
     "prebuild": "rimraf dist",
     "prepublishOnly": "npm run lint && npm run test && npm run build",
-    "postpublish": "git push --tags",
+    "test:plan": "node --test scripts/publish/test/*.test.mjs",
     "build": "tsc",
     "build:watch": "nodemon --watch 'src' --delay 500ms -x \"npm run build\"",
     "test": "LOG=silent vitest run",
