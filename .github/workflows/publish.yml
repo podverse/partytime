@@ -127,6 +127,7 @@ jobs:
       - name: Create the GitHub release
         if: steps.release.outputs.publish == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.release.outputs.tag }}
           VERSION: ${{ steps.release.outputs.version }}
           DIST_TAG: ${{ steps.release.outputs.dist_tag }}
