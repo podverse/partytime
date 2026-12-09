@@ -12,9 +12,7 @@ function byteLengthOfRssTemplate(): number {
   return Buffer.byteLength(RSS_PREFIX, "utf8") + Buffer.byteLength(RSS_SUFFIX, "utf8");
 }
 
-describe("max feed body bytes", () => {
-  jest.setTimeout(60_000);
-
+describe("max feed body bytes", { timeout: 60_000 }, () => {
   it("parses feed at exactly the default max UTF-8 size", () => {
     const fixed = byteLengthOfRssTemplate();
     const payloadLen = DEFAULT_MAX_FEED_BODY_BYTES - fixed;

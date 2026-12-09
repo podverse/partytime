@@ -1,4 +1,3 @@
-/* eslint-disable */
 /** This file is auto-generated, any changes made will likely be overridden */
 
 export const json = {
@@ -3669,8 +3668,7 @@ export const json = {
       isDeprecatedLicenseId: false,
       detailsUrl: "https://spdx.org/licenses/HPND-sell-MIT-disclaimer-xserver.json",
       referenceNumber: 152,
-      name:
-        "Historical Permission Notice and Disclaimer - sell xserver variant with MIT disclaimer",
+      name: "Historical Permission Notice and Disclaimer - sell xserver variant with MIT disclaimer",
       licenseId: "HPND-sell-MIT-disclaimer-xserver",
       seeAlso: [
         "https://gitlab.freedesktop.org/xorg/xserver/-/blob/master/COPYING?ref_type\u003dheads#L1781",
@@ -3736,8 +3734,7 @@ export const json = {
       isDeprecatedLicenseId: false,
       detailsUrl: "https://spdx.org/licenses/HPND-UC-export-US.json",
       referenceNumber: 83,
-      name:
-        "Historical Permission Notice and Disclaimer - University of California, US export warning",
+      name: "Historical Permission Notice and Disclaimer - University of California, US export warning",
       licenseId: "HPND-UC-export-US",
       seeAlso: ["https://github.com/RTimothyEdwards/magic/blob/master/LICENSE"],
       isOsiApproved: false,

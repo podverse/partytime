@@ -28,31 +28,26 @@ function createConsoleSink(): PartytimeLogger {
   return {
     trace(...args: unknown[]): void {
       if (shouldLog("trace")) {
-        // eslint-disable-next-line no-console
         console.debug(...args);
       }
     },
     debug(...args: unknown[]): void {
       if (shouldLog("debug")) {
-        // eslint-disable-next-line no-console
         console.debug(...args);
       }
     },
     info(...args: unknown[]): void {
       if (shouldLog("info")) {
-        // eslint-disable-next-line no-console
         console.info(...args);
       }
     },
     warn(...args: unknown[]): void {
       if (shouldLog("warn")) {
-        // eslint-disable-next-line no-console
         console.warn(...args);
       }
     },
     error(...args: unknown[]): void {
       if (shouldLog("error")) {
-        // eslint-disable-next-line no-console
         console.error(...args);
       }
     },

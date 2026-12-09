@@ -1,11 +1,10 @@
 import * as fs from "fs";
 import * as path from "path";
-
 import invariant from "tiny-invariant";
 
+import { parseFeed } from "../index";
 import type { FeedObject } from "../types";
 import type { ParserOptions } from "../unified";
-import { parseFeed } from "../index";
 
 export async function loadFixture(name = "example"): Promise<string> {
   const filename = name.endsWith(".xml") ? name : `${name}.xml`;
@@ -22,7 +21,7 @@ export async function loadFixture(name = "example"): Promise<string> {
 
 export function getPhaseSupport(feed: FeedObject, phase: number): string[] {
   const defaultReturn: string[] = [];
-  // eslint-disable-next-line no-underscore-dangle
+
   const phaseObj = feed.pc20support;
   if (phaseObj) {
     return phaseObj[phase] ?? defaultReturn;

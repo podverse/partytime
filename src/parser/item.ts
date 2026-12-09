@@ -1,10 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unsafe-return */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-
 import { logger } from "../logger";
-
 import {
   ensureArray,
   firstWithAttributes,
@@ -324,7 +318,7 @@ function getSubtitle(item: XmlNode): undefined | { subtitle: string } {
 export function handleItem(item: XmlNode, _feed: BasicFeed): Episode {
   return {
     guid: getGuid(item),
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
     enclosure: getEnclosure(item)!,
     duration: getDuration(item),
     explicit: getExplicit(item),

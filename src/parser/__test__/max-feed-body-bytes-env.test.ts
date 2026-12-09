@@ -1,11 +1,11 @@
-/* eslint-disable global-require -- jest.resetModules() needs fresh require() after env changes */
-/* eslint-disable @typescript-eslint/no-var-requires -- intentional require() after resetModules */
+import { vi } from "vitest";
+
 describe("PARSER_MAX_FEED_BODY_BYTES env", () => {
   const originalEnv = process.env.PARSER_MAX_FEED_BODY_BYTES;
   const originalLogLevel = process.env.PARTYTIME_LOG;
 
   afterEach(() => {
-    jest.resetModules();
+    vi.resetModules();
     if (originalEnv === undefined) {
       delete process.env.PARSER_MAX_FEED_BODY_BYTES;
     } else {
@@ -18,11 +18,11 @@ describe("PARSER_MAX_FEED_BODY_BYTES env", () => {
     }
   });
 
-  it("applies limit from env when options omit maxFeedBodyBytes", () => {
-    jest.resetModules();
+  it("applies limit from env when options omit maxFeedBodyBytes", async () => {
+    vi.resetModules();
     process.env.PARTYTIME_LOG = "silent";
     process.env.PARSER_MAX_FEED_BODY_BYTES = "2500";
-    const { parseFeed } = require("../../index") as typeof import("../../index");
+    const { parseFeed } = await import("../../index");
     const prefix = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>`;
     const suffix = `</title></channel></rss>`;
     const fixed = Buffer.byteLength(prefix, "utf8") + Buffer.byteLength(suffix, "utf8");
@@ -35,11 +35,11 @@ describe("PARSER_MAX_FEED_BODY_BYTES env", () => {
     expect(parseFeed(xmlOk)).not.toBeNull();
   });
 
-  it("ParserOptions.maxFeedBodyBytes overrides env", () => {
-    jest.resetModules();
+  it("ParserOptions.maxFeedBodyBytes overrides env", async () => {
+    vi.resetModules();
     process.env.PARTYTIME_LOG = "silent";
     process.env.PARSER_MAX_FEED_BODY_BYTES = "1500";
-    const { parseFeed } = require("../../index") as typeof import("../../index");
+    const { parseFeed } = await import("../../index");
     const prefix = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>`;
     const suffix = `</title></channel></rss>`;
     const fixed = Buffer.byteLength(prefix, "utf8") + Buffer.byteLength(suffix, "utf8");
@@ -48,11 +48,9 @@ describe("PARSER_MAX_FEED_BODY_BYTES env", () => {
     expect(parseFeed(xml, { maxFeedBodyBytes: 8000 })).not.toBeNull();
   });
 
-  it("throws when PARSER_MAX_FEED_BODY_BYTES is invalid", () => {
-    jest.resetModules();
+  it("throws when PARSER_MAX_FEED_BODY_BYTES is invalid", async () => {
+    vi.resetModules();
     process.env.PARSER_MAX_FEED_BODY_BYTES = "not-a-number";
-    expect(() => {
-      require("../../config");
-    }).toThrow(/PARSER_MAX_FEED_BODY_BYTES/);
+    await expect(import("../../config")).rejects.toThrow(/PARSER_MAX_FEED_BODY_BYTES/);
   });
 });

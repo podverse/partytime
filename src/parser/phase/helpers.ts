@@ -1,8 +1,6 @@
 import type { RSSFeed, XmlNode } from "../types";
-
-import { XmlNodeSource } from "./types";
-
 import type { ItemUpdate } from "./index";
+import { XmlNodeSource } from "./types";
 
 const map = new Map<string, ItemUpdate[]>();
 
@@ -20,7 +18,6 @@ export function getSubTags(tag: string): ItemUpdate[] {
   return map.get(tag) ?? [];
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-return
 const defaultNodeTransform = (x: XmlNode): XmlNode => x;
 const defaultSupportCheck = (x: XmlNode): boolean => typeof x === "object";
 export function useParser<T extends Record<string, unknown>>(
@@ -28,10 +25,8 @@ export function useParser<T extends Record<string, unknown>>(
   n: XmlNode,
   item: T
 ): void {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
   const nodeContents = n[itemUpdate.tag];
   if (nodeContents) {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call
     const transformedNode = (itemUpdate.nodeTransform ?? defaultNodeTransform)(nodeContents);
     if (
       transformedNode &&

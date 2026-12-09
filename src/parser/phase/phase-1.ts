@@ -1,9 +1,6 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import { logger } from "../../logger";
 import { ensureArray, firstIfArray, getAttribute, getKnownAttribute, getText } from "../shared";
 import type { FeedObject, XmlNode } from "../types";
-import { logger } from "../../logger";
-
 import type { FeedUpdate, ItemUpdate } from "./index";
 
 /**
@@ -83,9 +80,8 @@ function deriveMimeType(typeAttribute: string | null): TranscriptType {
     case "text/vtt":
       return TranscriptType.VTT;
     default:
-      // eslint-disable-next-line no-console
       console.warn("Unexpected transcript type", typeAttribute);
-      // eslint-disable-next-line no-console
+
       console.warn(" Please open an issue - https://github.com/RyanHirsch/partytime/issues");
       return TranscriptType.UNKNOWN;
   }

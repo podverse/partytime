@@ -1,0 +1,148 @@
+name: Publish
+
+on:
+  push:
+    branches: ["develop", "main"]
+
+concurrency:
+  group: partytime-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: "npm"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            if npm ci; then
+              break
+            fi
+            echo "npm ci failed (attempt $attempt/5); retrying in 15s..." >&2
+            sleep 15
+            if [ "$attempt" -eq 5 ]; then
+              exit 1
+            fi
+          done
+
+      - name: Plan the release
+        id: plan
+        env:
+          CHANNEL: ${{ github.ref_name == 'main' && 'latest' || 'staging' }}
+        run: node scripts/publish/plan-release.mjs --channel "$CHANNEL" > "$RUNNER_TEMP/plan.json"
+
+      - name: Read the plan
+        id: release
+        run: |
+          node --input-type=module -e '
+          import { appendFileSync, readFileSync } from "node:fs";
+          const plan = JSON.parse(readFileSync(process.argv[1], "utf8"));
+          if (!plan.ok) process.exit(1);
+          const out = process.env.GITHUB_OUTPUT;
+          const line = (key, value) => appendFileSync(out, `${key}=${value}\n`);
+          line("publish", plan.publish ? "true" : "false");
+          if (!plan.publish) process.exit(0);
+          line("version", plan.version);
+          line("tag", plan.tag);
+          line("dist_tag", plan.distTag);
+          line("notes", plan.notesPath);
+          ' "$RUNNER_TEMP/plan.json"
+
+      - name: Check npm
+        if: steps.release.outputs.publish == 'true'
+        run: |
+          node -e '
+          const [major, minor, patch] = process.argv[1].split(".").map(Number);
+          const ok = major > 11 || (major === 11 && (minor > 5 || (minor === 5 && patch >= 1)));
+          if (!ok) {
+            console.error("npm " + process.argv[1] + " is too old for trusted publishing. Need >= 11.5.1.");
+            process.exit(1);
+          }
+          ' "$(npm --version)"
+
+      - name: Set the published version
+        if: steps.release.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          node --input-type=module -e '
+          import { readFileSync, writeFileSync } from "node:fs";
+          const file = "package.json";
+          const manifest = JSON.parse(readFileSync(file, "utf8"));
+          manifest.version = process.env.VERSION;
+          writeFileSync(file, JSON.stringify(manifest, null, 2) + "\n");
+          '
+
+      - name: Lint, build, and test
+        if: steps.release.outputs.publish == 'true'
+        run: |
+          npm run lint
+          npm run build
+          npm test
+          npm run test:plan
+
+      - name: Publish to npm
+        if: steps.release.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          DIST_TAG: ${{ steps.release.outputs.dist_tag }}
+        run: |
+          set -euo pipefail
+          if npm view "podverse-partytime@${VERSION}" version >/dev/null 2>&1; then
+            echo "${VERSION} is already on npm."
+          else
+            npm publish --tag "$DIST_TAG" --provenance --access public
+          fi
+
+      - name: Push the tag
+        if: steps.release.outputs.publish == 'true'
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
+            echo "${TAG} is already on origin."
+          else
+            git tag "$TAG"
+            git push origin "refs/tags/${TAG}"
+          fi
+
+      - name: Create the GitHub release
+        if: steps.release.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+          DIST_TAG: ${{ steps.release.outputs.dist_tag }}
+          NOTES: ${{ steps.release.outputs.notes }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "GitHub release ${TAG} already exists."
+            exit 0
+          fi
+          title="podverse-partytime ${VERSION}"
+          if [ "$DIST_TAG" = "staging" ]; then
+            gh release create "$TAG" --title "$title" --prerelease --generate-notes
+          elif [ -f "$NOTES" ] && grep -q '[^[:space:]]' "$NOTES"; then
+            gh release create "$TAG" --title "$title" --notes-file "$NOTES"
+          else
+            gh release create "$TAG" --title "$title" --generate-notes
+          fi

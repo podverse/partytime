@@ -1,5 +1,5 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { logger } from "../../logger";
+import * as ItemParser from "../item";
 import {
   ensureArray,
   extractOptionalFloatAttribute,
@@ -11,15 +11,12 @@ import {
   pubDateToDate,
 } from "../shared";
 import type { EmptyObj, Episode, XmlNode } from "../types";
-import * as ItemParser from "../item";
-
 import { addSubTag, getSubTags, useParser } from "./helpers";
-import type { PhasePendingLiveUpdates } from "./phase-pending";
-import type { Phase7Chat } from "./phase-7";
-import { extractRecipients, validRecipient } from "./value-helpers";
-import type { Phase6ValueTimeSplit } from "./phase-6";
-
 import type { FeedUpdate } from "./index";
+import type { Phase6ValueTimeSplit } from "./phase-6";
+import type { Phase7Chat } from "./phase-7";
+import type { PhasePendingLiveUpdates } from "./phase-pending";
+import { extractRecipients, validRecipient } from "./value-helpers";
 
 /**
  * https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/1.0.md#value
@@ -68,7 +65,7 @@ function parseOneValueNode(node: XmlNode): Phase4Value {
     type: getKnownAttribute(node, "type"),
     method: getKnownAttribute(node, "method"),
     ...extractOptionalFloatAttribute(node, "suggested"),
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+
     recipients: extractRecipients(ensureArray(node["podcast:valueRecipient"])),
     ...item,
   };
@@ -78,7 +75,6 @@ function isValidValueNode(node: XmlNode): boolean {
   return (
     Boolean(getAttribute(node, "type")) &&
     Boolean(getAttribute(node, "method")) &&
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
     ensureArray(node["podcast:valueRecipient"]).filter(validRecipient).length > 0
   );
 }
@@ -149,7 +145,6 @@ export const medium: FeedUpdate = {
   name: "medium",
   phase: 4,
   nodeTransform: (node: XmlNode) =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray<XmlNode>(node).find(
       (n) => getText(n) && lookup(Phase4Medium, getText(n).toLowerCase())
     ),
@@ -193,7 +188,6 @@ export const podcastImages = {
   name: "images",
   tag: "podcast:images",
   nodeTransform: (node: XmlNode | XmlNode[]): XmlNode =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray(node).find((n) => getAttribute(n, "srcset")),
   supportCheck: (node: XmlNode): boolean => Boolean(node),
   fn(node: XmlNode): { podcastImages: Phase4PodcastImage[] } {
@@ -251,7 +245,6 @@ export const contentLink = {
 };
 
 function getContentLinks(node: XmlNode): Phase4ContentLink[] {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
   return ensureArray(node["podcast:contentLink"]).map((cln) => ({
     title: getText(cln),
     url: getAttribute(cln, "href") ?? "",
@@ -299,14 +292,12 @@ export const liveItem = {
   tag: "podcast:liveItem",
   name: "liveItem",
   nodeTransform: (node: XmlNode[] | XmlNode): XmlNode[] =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray(node).filter((n) =>
       Boolean(
         n &&
-          getAttribute(n, "status") &&
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-          lookup(Phase4LiveStatus, getAttribute(n, "status")!.toLowerCase()) &&
-          getAttribute(n, "start")
+        getAttribute(n, "status") &&
+        lookup(Phase4LiveStatus, getAttribute(n, "status")!.toLowerCase()) &&
+        getAttribute(n, "start")
       )
     ),
   supportCheck: (node: XmlNode[]): boolean => node.length > 0,

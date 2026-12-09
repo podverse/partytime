@@ -7,9 +7,8 @@ import {
   lookup,
 } from "../shared";
 import type { XmlNode } from "../types";
-
-import { Phase4Medium, Phase4ValueRecipient } from "./phase-4";
 import { addSubTag } from "./helpers";
+import { Phase4Medium, Phase4ValueRecipient } from "./phase-4";
 import { extractRecipients } from "./value-helpers";
 
 export type Phase6TxtEntry = {
@@ -44,11 +43,9 @@ export type Phase6RemoteItem = {
 
 export const remoteItem = {
   phase: 6,
-  // eslint-disable-next-line sonarjs/no-duplicate-string
   tag: "podcast:remoteItem",
   name: "remoteItem",
   nodeTransform: (node: XmlNode[] | XmlNode): XmlNode[] =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray(node).filter((n) => getAttribute(n, "feedGuid")),
   supportCheck: (nodes: XmlNode[]): boolean => nodes.length > 0,
   fn(nodes: XmlNode[]): { podcastRemoteItems: Phase6RemoteItem[] } {
@@ -94,7 +91,6 @@ export const valueTimeSplit = {
   tag: "podcast:valueTimeSplit",
   name: "valueTimeSplit",
   nodeTransform: (node: XmlNode[] | XmlNode): XmlNode[] =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray(node).filter((n) => {
       const startTime = getAttribute(n, "startTime");
       const duration = getAttribute(n, "duration");
@@ -114,12 +110,9 @@ export const valueTimeSplit = {
           startTime: parseFloat(getKnownAttribute(n, "startTime")),
           duration: parseFloat(getKnownAttribute(n, "duration")),
         };
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+
         const r = remoteItem.nodeTransform(n[remoteItem.tag]);
-        if (
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-          remoteItem.supportCheck(r)
-        ) {
+        if (remoteItem.supportCheck(r)) {
           const { podcastRemoteItems } = remoteItem.fn(r);
 
           const remotePercentage = Math.min(
@@ -141,7 +134,7 @@ export const valueTimeSplit = {
         return {
           type: "recipients",
           ...split,
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+
           recipients: extractRecipients(ensureArray(n["podcast:valueRecipient"])),
         } as RecipientItemValueTimeSplit;
       }),
@@ -156,15 +149,12 @@ export const podroll = {
   tag: "podcast:podroll",
   name: "podroll",
   nodeTransform: (node: XmlNode[] | XmlNode): XmlNode[] =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray(node).filter((n) => {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
       const extractedRemoteItem = n["podcast:remoteItem"];
       return extractedRemoteItem && remoteItem.nodeTransform(extractedRemoteItem).length > 0;
     }),
   supportCheck: (nodes: XmlNode[]): boolean => nodes.length > 0,
   fn(nodes: XmlNode[]): { podroll: Phase6RemoteItem[] } {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
     const extractedRemoteItems = remoteItem.nodeTransform(nodes[0]["podcast:remoteItem"]);
 
     return {

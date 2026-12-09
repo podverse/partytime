@@ -18,7 +18,6 @@ export function register(parent: string, updater: FeedUpdate | ItemUpdate): void
   if (foundParent) {
     foundParent.children.push(updater.tag);
   } else {
-    // eslint-disable-next-line no-console
     console.warn(`Missing parent ${parent}, child tag may not parse as expected`);
   }
 }

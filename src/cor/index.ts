@@ -68,7 +68,6 @@ export async function checkFeedByUri(uri: string): Promise<Record<string, boolea
   throw new Error(`Feed could not be parsed`);
 }
 
-// eslint-disable-next-line sonarjs/cognitive-complexity
 export async function checkFeedByObject({
   uri,
   feedObject,

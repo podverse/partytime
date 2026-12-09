@@ -7,7 +7,6 @@ import {
   normalizeHttpUrl,
 } from "../shared";
 import type { XmlNode } from "../types";
-
 import { addSubTag } from "./helpers";
 
 export type Phase8Follow = {
@@ -68,7 +67,6 @@ export const podcastImage = {
   name: "image",
   tag: "podcast:image",
   nodeTransform: (node: XmlNode | XmlNode[]): XmlNode[] =>
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     ensureArray(node).filter((n) => getAttribute(n, "href")),
   supportCheck: (node: XmlNode[]): boolean => node.length > 0,
   fn(node: XmlNode[]): { podcastImage: Phase8PodcastImage[] } {

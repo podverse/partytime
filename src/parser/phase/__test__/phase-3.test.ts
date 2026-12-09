@@ -1,4 +1,3 @@
-/* eslint-disable sonarjs/no-duplicate-string */
 import * as helpers from "../../__test__/helpers";
 
 describe("phase 3", () => {
@@ -244,7 +243,6 @@ describe("phase 3", () => {
       expect(altEnclosure).toHaveProperty("bitrate", 128000);
       expect(altEnclosure).toHaveProperty("title", "Standard");
 
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
       expect(altEnclosure.source).toHaveLength(2);
       const [s1, s2] = first.alternativeEnclosures?.[0].source ?? [];
       expect(s1).toHaveProperty("uri", "https://example.com/file-720.torrent");
