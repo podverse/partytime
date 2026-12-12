@@ -176,10 +176,7 @@ function isRecentFeeds(value: unknown): value is { feeds: Array<{ url: string }>
     Array.isArray(feeds) &&
     feeds.every(
       (feed): feed is { url: string } =>
-        typeof feed === "object" &&
-        feed !== null &&
-        "url" in feed &&
-        typeof feed.url === "string"
+        typeof feed === "object" && feed !== null && "url" in feed && typeof feed.url === "string"
     )
   );
 }
