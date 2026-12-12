@@ -1,0 +1,345 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "git push *--force*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push -*f *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push * -f*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *--no-verify*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *--delete*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push * :*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *--all*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *--mirror*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *--tags*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *--follow-tags*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push * refs/tags/*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push * tag *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push * v*.*.*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push * main *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push main *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *:main *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *refs/heads/main *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push * develop *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push develop *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *:develop *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *refs/heads/develop *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push * staging *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push staging *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *:staging *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *refs/heads/staging *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push * master *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push master *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *:master *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *refs/heads/master *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *'main'*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *\"main\"*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *'develop'*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *\"develop\"*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *'staging'*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *\"staging\"*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *'master'*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *\"master\"*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push * main *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push * develop *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push * staging *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push * master *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push *--force*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push *--no-verify*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push *--delete*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push *--tags*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push *--follow-tags*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push *:main *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push *:develop *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push *:staging *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push *:master *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gh pr merge *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gh * pr merge *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gh release create *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gh * release create *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "npm publish *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm publish *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "yarn publish *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "bun publish *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "*sync-*-to-*.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git worktree remove *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git * worktree remove *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *--dry-run*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npm publish --dry-run *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npm *--dry-run* publish *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm publish --dry-run *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm *--dry-run* publish *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "yarn publish --dry-run *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bun publish --dry-run *",
+      "effect": "allow"
+    }
+  ]
+}

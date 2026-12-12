@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Refuses a push of main, master, develop, or staging. A tag-only push is allowed.
+# Git runs this with the repository root as the working directory.
+# The check matches org-shared llm/hooks/pre-push-protected.sh. It is inlined
+# because this repo does not carry the org-shared submodule.
+set -euo pipefail
+
+refuse_protected_push() {
+  local remote_ref=""
+  local saw=false
+  local nontag=false
+  PROTECTED_PUSH_REF=""
+  while IFS=' ' read -r _local_ref _local_sha remote_ref _remote_sha; do
+    [[ -n "${remote_ref}" ]] || continue
+    saw=true
+    case "${remote_ref}" in
+      refs/tags/*) ;;
+      refs/heads/main | refs/heads/master | refs/heads/develop | refs/heads/staging)
+        PROTECTED_PUSH_REF="${remote_ref}"
+        return 11
+        ;;
+      *)
+        nontag=true
+        ;;
+    esac
+  done
+  if [[ "${saw}" == true && "${nontag}" == false ]]; then
+    return 10
+  fi
+  return 0
+}
+
+protected_status=0
+refuse_protected_push || protected_status=$?
+if [[ "${protected_status}" -eq 10 ]]; then
+  exit 0
+fi
+if [[ "${protected_status}" -eq 11 ]]; then
+  name="${PROTECTED_PUSH_REF#refs/heads/}"
+  printf '%s\n' "This push updates protected branch ${name}. Open a pull request instead." >&2
+  exit 1
+fi
+
+branch="$(git rev-parse --abbrev-ref HEAD)"
+case "${branch}" in
+  main | master | develop | staging)
+    printf '%s\n' "This push updates protected branch ${branch}. Open a pull request instead." >&2
+    exit 1
+    ;;
+esac
+
+exit 0
