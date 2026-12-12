@@ -68,7 +68,7 @@
     "@types/he": "^1.2.3",
     "@types/node": "^26.6.11",
     "@types/node-fetch": "^2.5.8",
-    "@types/ramda": "^0.27.39",
+    "@types/ramda": "^0.32.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "esbuild": "^0.28.0",
     "eslint": "^10.0.1",
@@ -93,7 +93,7 @@
     "he": "^2.0.0",
     "node-fetch": "^2.6.1",
     "pino": "^7.0.5",
-    "ramda": "^0.27.1",
+    "ramda": "^0.32.0",
     "tiny-invariant": "^1.2.0"
   },
   "allowScripts": {
