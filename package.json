@@ -67,7 +67,6 @@
     "@types/bytebuffer": "^5.0.42",
     "@types/he": "^1.2.3",
     "@types/node": "^26.6.11",
-    "@types/node-fetch": "^2.5.8",
     "@types/ramda": "^0.32.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "esbuild": "^0.28.0",
@@ -91,7 +90,6 @@
     "dotenv": "^18.0.0",
     "fast-xml-parser": "^5.7.1",
     "he": "^2.0.0",
-    "node-fetch": "^2.6.1",
     "pino": "^10.0.0",
     "ramda": "^0.32.0",
     "tiny-invariant": "^1.2.0"

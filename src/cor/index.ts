@@ -1,4 +1,3 @@
-import fetch from "node-fetch";
 import zip from "ramda/src/zip";
 
 import { logger } from "../logger";
@@ -15,7 +14,6 @@ export function checkCors(
 ): Promise<boolean> {
   return fetch(urlToCheck, {
     redirect: "follow",
-    follow: 20,
     method: "OPTIONS",
     headers: {
       origin,
