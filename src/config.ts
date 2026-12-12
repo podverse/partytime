@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 
-dotenv.config();
+// dotenv writes a startup line to stderr unless quiet is set.
+dotenv.config({ quiet: true });
 
 const trueValues = ["t", "y", "1", "true", "yes"];
 // const falseValues = ["f", "n", "0", "false", "no"];
