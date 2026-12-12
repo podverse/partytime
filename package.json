@@ -91,7 +91,7 @@
     "dotenv": "^10.0.0",
     "fast-xml-parser": "^5.7.1",
     "he": "^2.0.0",
-    "node-fetch": "^2.6.1",
+    "node-fetch": "^3.0.0",
     "pino": "^10.0.0",
     "ramda": "^0.32.0",
     "tiny-invariant": "^1.2.0"
