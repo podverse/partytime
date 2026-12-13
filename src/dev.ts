@@ -2,7 +2,6 @@
 import crypto from "crypto";
 import stringify from "fast-json-stable-stringify";
 import * as fs from "fs";
-import fetch from "node-fetch";
 import * as path from "path";
 import invariant from "tiny-invariant";
 
@@ -168,14 +167,32 @@ async function getFeed(uri: string): Promise<void> {
   logger.info(feedObject.pc20support);
 }
 
+function isRecentFeeds(value: unknown): value is { feeds: Array<{ url: string }> } {
+  if (typeof value !== "object" || value === null || !("feeds" in value)) {
+    return false;
+  }
+  const { feeds } = value;
+  return (
+    Array.isArray(feeds) &&
+    feeds.every(
+      (feed): feed is { url: string } =>
+        typeof feed === "object" && feed !== null && "url" in feed && typeof feed.url === "string"
+    )
+  );
+}
+
 if (process.argv[2] === "--latest") {
   runPromise(
     fetch(`https://api.podcastindex.org/api/1.0/recent/feeds?max=10`, {
       headers: getHeaders(),
     })
       .then((resp) => resp.json())
-
-      .then((json) => json.feeds.map((x: { url: string }) => x.url))
+      .then((json: unknown) => {
+        if (!isRecentFeeds(json)) {
+          throw new Error("Podcast Index recent feeds response did not include feeds");
+        }
+        return json.feeds.map((feed) => feed.url);
+      })
       .then((feedUrls: Array<string>) => Promise.all(feedUrls.map((x) => getFeed(x))))
   );
 } else if (process.argv[2]) {

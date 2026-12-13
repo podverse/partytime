@@ -1,4 +1,4 @@
 declare module "dotenv" {
-  function config(): { parsed?: Record<string, string> };
+  function config(options?: { quiet?: boolean }): { parsed?: Record<string, string> };
   export default { config };
 }

@@ -1,4 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>podverse/renovate-config"]
+  "extends": ["github>podverse/renovate-config"],
+  "packageRules": [
+    {
+      "description": "The node-24 CI job stays on Node 24 because package.json engines allows it. The inline comment is not enough: the github-actions manager drops YAML comments before it reads node-version.",
+      "matchFileNames": [".github/workflows/ci.yml"],
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["node"],
+      "matchCurrentValue": "/^24$/",
+      "enabled": false
+    }
+  ]
 }
