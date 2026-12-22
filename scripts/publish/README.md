@@ -38,5 +38,5 @@ After the stable publish, bump `podverse-partytime` in the Podverse monorepo.
 ## Checks
 
 Same-repo pull requests run `validate` (Node 26: install, lint, build, unit
-tests, publish-plan tests). Node 24 runs the same commands and is not required.
-A fork pull request runs when someone with write access comments `/test`.
+tests, publish-plan tests). A fork pull request runs when someone with write
+access comments `/test`.

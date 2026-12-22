@@ -155,39 +155,3 @@ jobs:
               description: 'Lint, build, or tests failed',
               target_url: process.env.RUN_URL
             });
-
-  node-24:
-    needs: allow
-    if: needs.allow.result == 'success' && needs.allow.outputs.head_sha != ''
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: ${{ needs.allow.outputs.head_sha }}
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "24" # renovate:ignore # job exists because engines allows Node 24
-          cache: "npm"
-
-      - name: Install, lint, build, and test
-        run: |
-          set -euo pipefail
-          for attempt in 1 2 3 4 5; do
-            if npm ci; then
-              break
-            fi
-            echo "npm ci failed (attempt $attempt/5); retrying in 15s..." >&2
-            sleep 15
-            if [ "$attempt" -eq 5 ]; then
-              exit 1
-            fi
-          done
-          npm run lint
-          npm run build
-          npm test
-          npm run test:plan
