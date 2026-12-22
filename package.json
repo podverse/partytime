@@ -60,7 +60,7 @@
     "deps:licenses": "./scripts/update-licenses.sh"
   },
   "overrides": {
-    "@typescript/native": "npm:typescript@^7.0.2"
+    "@typescript/native": "npm:typescript@^7.1.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -68,7 +68,7 @@
     "@types/he": "^1.2.3",
     "@types/node": "^26.6.11",
     "@types/ramda": "^0.32.0",
-    "@typescript/native": "npm:typescript@^7.0.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "esbuild": "^0.28.0",
     "eslint": "^10.0.1",
     "eslint-config-prettier": "^10.1.8",
