@@ -20,7 +20,7 @@ Resolution order: `maxFeedBodyBytes` → env → default.
 npm install podverse-partytime
 ```
 
-Requires **Node.js 22.12 or newer**. The package is CommonJS and depends on an ESM-only HTML entity
+Requires **Node.js 26 or newer**. The package is CommonJS and depends on an ESM-only HTML entity
 decoder, which needs `require()` of ES modules.
 
 ### Portable entry (React Native, browsers, servers)
