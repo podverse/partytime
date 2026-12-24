@@ -18,4 +18,8 @@ Do not run `git push` of `develop` or `main`, `npm publish`, or `open-release-pr
 
 `npm test` from the repo root. `npm run test:plan` runs the publish-plan tests. Do not run lint or tests during implementation unless asked.
 
+## Git identity
+
+Commits must keep the operator's configured Git identity. Never override it (`-c user.name`/`user.email`, `--author`, `GIT_AUTHOR_*`, `GIT_COMMITTER_*`) or use an agent/tool name or placeholder email. Stop if identity is missing.
+
 Same-repo pull requests run `validate` on their own. Comment `/test` only to re-run, or when the pull request comes from a fork. The comment body is exactly `/test`.
