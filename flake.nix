@@ -14,6 +14,7 @@
         buildInputs = with pkgs; [
           nodejs_26
           git
+          openbao
         ];
         shellHook = ''
           echo "Partytime (podverse-partytime) dev shell"
